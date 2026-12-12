@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-12
+
+### Changed
+- Widen `esp-idf-svc` (`>=0.53, <0.55`) and `esp-idf-sys` (`>=0.38, <0.40`) dependency ranges to support `esp-idf-svc` 0.54.x and `esp-idf-sys` 0.39.x.
+- Remove redundant `package.homepage` field from `Cargo.toml`.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added

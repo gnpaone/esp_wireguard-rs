@@ -1,6 +1,6 @@
 [package]
 name = "esp-wireguard"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.82"
 license = "MIT OR Apache-2.0"
@@ -8,7 +8,6 @@ description = "WireGuard tunnel implementation for ESP-IDF and embedded Rust"
 
 readme = "README.md"
 documentation = "https://docs.rs/esp-wireguard"
-homepage = "https://github.com/gnpaone/esp_wireguard-rs"
 repository = "https://github.com/gnpaone/esp_wireguard-rs"
 keywords = ["wireguard", "vpn", "esp-idf", "embedded"]
 categories = ["embedded", "network-programming", "cryptography"]
@@ -32,7 +31,7 @@ blake2 = { version = "0.10", default-features = false }
 
 chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
 x25519-dalek = { version = "2", default-features = false, features = ["static_secrets", "zeroize"] }
-esp-idf-svc = { version = "0.53", optional = true, default-features = false, features = ["std", "alloc"] }
-esp-idf-sys = { version = "0.38", optional = true, default-features = false, features = ["std"] }
+esp-idf-svc = { version = ">=0.53, <0.55", optional = true, default-features = false, features = ["std", "alloc"] }
+esp-idf-sys = { version = ">=0.38, <0.40", optional = true, default-features = false, features = ["std"] }
 
 
