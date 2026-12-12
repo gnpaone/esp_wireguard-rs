@@ -1,0 +1,38 @@
+[package]
+name = "esp-wireguard"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "MIT OR Apache-2.0"
+description = "WireGuard tunnel implementation for ESP-IDF and embedded Rust"
+
+readme = "README.md"
+documentation = "https://docs.rs/esp-wireguard"
+homepage = "https://github.com/gnpaone/esp_wireguard-rs"
+repository = "https://github.com/gnpaone/esp_wireguard-rs"
+keywords = ["wireguard", "vpn", "esp-idf", "embedded"]
+categories = ["embedded", "network-programming", "cryptography"]
+include = ["Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE*", "src/**"]
+
+[package.metadata.docs.rs]
+all-features = false
+features = ["std"]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[features]
+default = ["std"]
+std = ["ipnet/std"]
+esp-idf = ["std", "dep:esp-idf-svc", "dep:esp-idf-sys"]
+
+[dependencies]
+base64 = { version = "0.22", default-features = false, features = ["alloc"] }
+ipnet = { version = "2.11", default-features = false }
+zeroize = { version = "1.8", default-features = false, features = ["alloc"] }
+blake2 = { version = "0.10", default-features = false }
+
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+x25519-dalek = { version = "2", default-features = false, features = ["static_secrets", "zeroize"] }
+esp-idf-svc = { version = "0.53", optional = true, default-features = false, features = ["std", "alloc"] }
+esp-idf-sys = { version = "0.38", optional = true, default-features = false, features = ["std"] }
+
+
